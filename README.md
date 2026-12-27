@@ -85,4 +85,4 @@ Seluruh data profil, keahlian, daftar proyek, pengalaman, dan pendidikan tersimp
 
 - **GitHub**: [github.com/faqih-rizki](https://github.com/faqih-rizki)
 - **LinkedIn**: [linkedin.com/in/faqih-rizki-p](https://www.linkedin.com/in/faqih-rizki-p)
-- **Email**: rizkyprayudina@email.com
+- **Email**: rizkyprayudina@gmail.com

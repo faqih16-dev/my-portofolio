@@ -29,7 +29,7 @@ export const profile = {
   name: "Faqih Rizki P",
   initials: "FRP",
   role: "Junior Web Developer",
-  email: "rizkyprayudina@email.com",
+  email: "rizkyprayudina@gmail.com",
   location: "Indonesia",
   timeZone: "Asia/Jakarta",
   available: true,
@@ -41,7 +41,7 @@ export const profile = {
   socials: [
     { label: "GitHub", href: "https://github.com/faqih-rizki" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/faqih-rizki-p" },
-    { label: "Email", href: "mailto:rizkyprayudina@email.com" },
+    { label: "Email", href: "mailto:rizkyprayudina@gmail.com" },
   ],
 }
 
