@@ -1,0 +1,49 @@
+import { keySkills, profile } from "../../data/portfolio"
+
+interface AboutSectionProps {
+  activeSkill: string | null
+  onSelectSkill: (skill: string | null) => void
+}
+
+export function AboutSection({ activeSkill, onSelectSkill }: AboutSectionProps) {
+  return (
+    <section id="tentang" className="gp-section">
+      <div className="gp-section-head" data-reveal>
+        <span className="gp-index">01 / Tentang</span>
+        <h2 className="gp-section-title">
+          Membangun web yang <em className="gp-serif-italic">sederhana</em> dan bermakna.
+        </h2>
+      </div>
+      <div className="gp-about-body" data-reveal>
+        <div className="gp-paragraphs">
+          {profile.about.map((p, i) => <p key={i}>{p}</p>)}
+        </div>
+        <div className="gp-key-skills">
+          <span className="gp-meta-label">Keahlian utama</span>
+          <div className="gp-chips">
+            {keySkills.map((s) => {
+              const selected = activeSkill === s
+              return (
+                <button
+                  key={s}
+                  type="button"
+                  className={selected ? "gp-chip is-selected" : "gp-chip"}
+                  aria-pressed={selected}
+                  onClick={() => onSelectSkill(selected ? null : s)}
+                >
+                  {s}
+                </button>
+              )
+            })}
+          </div>
+          {activeSkill && (
+            <p className="gp-chip-hint">
+              Menyorot proyek yang memakai <strong>{activeSkill}</strong> ·{" "}
+              <button type="button" onClick={() => onSelectSkill(null)}>Reset</button>
+            </p>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}
