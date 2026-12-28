@@ -3,9 +3,10 @@ import { handleSpotlightMove } from "../../utils/spotlight"
 
 interface ProjectsSectionProps {
   activeSkill: string | null
+  onOpenApp: (appId: "task-manager") => void
 }
 
-export function ProjectsSection({ activeSkill }: ProjectsSectionProps) {
+export function ProjectsSection({ activeSkill, onOpenApp }: ProjectsSectionProps) {
   return (
     <section id="proyek" className="gp-section">
       <div className="gp-section-head" data-reveal>
@@ -38,8 +39,17 @@ export function ProjectsSection({ activeSkill }: ProjectsSectionProps) {
                 <div className="gp-card-tags">
                   {project.tags.map((tag) => <span key={tag} className="gp-tag">{tag}</span>)}
                 </div>
-                {(project.href || project.repo) && (
+                {(project.appId || project.href || project.repo) && (
                   <div className="gp-card-links">
+                    {project.appId && (
+                      <button
+                        type="button"
+                        className="gp-card-app-btn"
+                        onClick={() => onOpenApp(project.appId!)}
+                      >
+                        Buka App ↗
+                      </button>
+                    )}
                     {project.href && (
                       <a href={project.href} target="_blank" rel="noreferrer">Demo ↗</a>
                     )}

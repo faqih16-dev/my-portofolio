@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { TaskManagerApp } from "./components/apps/TaskManagerApp"
 import { Footer } from "./components/layout/Footer"
 import { Header } from "./components/layout/Header"
 import { AboutSection } from "./components/sections/AboutSection"
@@ -24,6 +25,7 @@ export default function App() {
   const [dark, setDark] = useState(false)
   const [activeId, setActiveId] = useState("")
   const [activeSkill, setActiveSkill] = useState<string | null>(null)
+  const [openApp, setOpenApp] = useState<"task-manager" | null>(null)
 
   usePortfolioAnimations({
     rootRef,
@@ -51,13 +53,17 @@ export default function App() {
       <main className="gp-container">
         <HeroSection orbInnerRef={orbInnerRef} />
         <AboutSection activeSkill={activeSkill} onSelectSkill={setActiveSkill} />
-        <ProjectsSection activeSkill={activeSkill} />
+        <ProjectsSection activeSkill={activeSkill} onOpenApp={setOpenApp} />
         <SkillsSection />
         <ExperienceSection />
         <ContactSection />
       </main>
 
       <Footer />
+
+      {openApp === "task-manager" && (
+        <TaskManagerApp onClose={() => setOpenApp(null)} />
+      )}
     </div>
   )
 }

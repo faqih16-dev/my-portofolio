@@ -15,8 +15,18 @@ export function AboutSection({ activeSkill, onSelectSkill }: AboutSectionProps) 
         </h2>
       </div>
       <div className="gp-about-body" data-reveal>
-        <div className="gp-paragraphs">
-          {profile.about.map((p, i) => <p key={i}>{p}</p>)}
+        <div>
+          <div className="gp-paragraphs">
+            {profile.about.map((p, i) => <p key={i}>{p}</p>)}
+          </div>
+          <div className="gp-about-stats">
+            {profile.stats.map((st) => (
+              <div key={st.label} className="gp-stat-item">
+                <strong className="gp-stat-val">{st.value}</strong>
+                <span className="gp-stat-lbl">{st.label}</span>
+              </div>
+            ))}
+          </div>
         </div>
         <div className="gp-key-skills">
           <span className="gp-meta-label">Keahlian utama</span>

@@ -7,6 +7,7 @@ export type Project = {
   year: string
   href?: string
   repo?: string
+  appId?: "task-manager"
 }
 
 export type SkillItem = { name: string; level: number }
@@ -25,6 +26,11 @@ export type EducationItem = {
   summary: string
 }
 
+export type StatItem = {
+  value: string
+  label: string
+}
+
 export const profile = {
   name: "Faqih Rizki P",
   initials: "FRP",
@@ -37,10 +43,17 @@ export const profile = {
   about: [
     "Halo, saya Faqih Rizki P. Saya fokus pada pengembangan web modern — mulai dari struktur halaman yang rapi, tampilan responsif, hingga interaksi sederhana yang nyaman dipakai.",
     "Saya percaya website yang baik tidak harus ramai: cukup jelas, cepat, dan konsisten. Saat ini saya terus memperdalam React, TypeScript, Tailwind CSS, dan animasi web dengan GSAP.",
+    "Selain ngoding, saya juga senang mengeksplorasi layout editorial, micro-interaction, dan praktik terbaik aksesibilitas agar setiap halaman terasa ringan sekaligus berkarakter.",
   ],
+  stats: [
+    { value: "6+", label: "Proyek Dummy & Latihan" },
+    { value: "2+ thn", label: "Belajar Pengembangan Web" },
+    { value: "100%", label: "Fokus UI Bersih & Responsif" },
+  ] as StatItem[],
   socials: [
     { label: "GitHub", href: "https://github.com/faqih-rizki" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/faqih-rizki-p" },
+    { label: "Instagram", href: "https://instagram.com/faqih.rizki" },
     { label: "Email", href: "mailto:rizkyprayudina@gmail.com" },
   ],
 }
@@ -81,14 +94,14 @@ export const projects: Project[] = [
   },
   {
     number: "03",
-    title: "TaskFlow — Todo & Catatan Harian",
+    title: "Task Manager Web App",
     category: "Productivity",
     description:
-      "Dummy aplikasi produktivitas untuk latihan manajemen state React, dilengkapi filter status, pencarian cepat, dan penyimpanan localStorage.",
-    tags: ["React", "JavaScript", "Tailwind CSS"],
-    year: "2024",
-    href: "https://example.com/taskflow-demo",
-    repo: "https://github.com/faqih-rizki",
+      "Aplikasi Task Manager interaktif untuk mengelola daftar tugas harian lengkap dengan prioritas, kategori, pencarian, progres otomatis, dan penyimpanan localStorage.",
+    tags: ["React", "TypeScript", "localStorage"],
+    year: "2025",
+    appId: "task-manager",
+    repo: "https://github.com/faqih16-dev/my-portofolio",
   },
   {
     number: "04",
@@ -144,6 +157,24 @@ export const skillGroups: SkillGroup[] = [
       { name: "REST API (dasar)", level: 62 },
     ],
   },
+  {
+    name: "Backend & Data (Dasar)",
+    items: [
+      { name: "Node.js & Express", level: 58 },
+      { name: "JSON & Fetch API", level: 74 },
+      { name: "PostgreSQL (dasar)", level: 52 },
+      { name: "localStorage & State", level: 78 },
+    ],
+  },
+  {
+    name: "Workflow & Soft Skills",
+    items: [
+      { name: "UI Slicing (Figma to Code)", level: 82 },
+      { name: "Clean Code & Struktur", level: 76 },
+      { name: "Problem Solving", level: 78 },
+      { name: "Komunikasi & Kerja Tim", level: 84 },
+    ],
+  },
 ]
 
 export const timeline: TimelineItem[] = [
@@ -168,6 +199,16 @@ export const timeline: TimelineItem[] = [
       "Mengelola versi kode dan kolaborasi dasar menggunakan Git & GitHub",
     ],
   },
+  {
+    title: "Web Design & HTML/CSS Exploration",
+    org: "Latihan Mandiri & Komunitas",
+    period: "2022 — 2023",
+    description: "Memulai perjalanan dari dasar struktur HTML semantik, CSS Flexbox/Grid, serta tata letak halaman web.",
+    highlights: [
+      "Membuat berbagai template kartu, navbar, dan halaman profil sederhana",
+      "Mempelajari prinsip kontras warna, tipografi, dan layout mobile-first",
+    ],
+  },
 ]
 
 export const education: EducationItem[] = [
@@ -176,6 +217,12 @@ export const education: EducationItem[] = [
     institution: "Kursus Online & Pembelajaran Mandiri",
     period: "2023 — Sekarang",
     summary: "Mendalami frontend development mulai dari HTML semantik, CSS layouting, JavaScript modern, React, hingga animasi web.",
+  },
+  {
+    title: "Sertifikat JavaScript & React Dasar",
+    institution: "Bootcamp / Kelas Online (Dummy)",
+    period: "2024",
+    summary: "Menyelesaikan modul pemrograman JavaScript ES6+, manipulasi DOM, komponen React, serta pengelolaan state.",
   },
   {
     title: "Fundamental UI/UX & Responsive Web",
