@@ -401,6 +401,9 @@ body {
   box-shadow: var(--gp-shadow);
   transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease, opacity 0.25s ease;
 }
+[data-gsap-pending="true"] {
+  transition: none !important;
+}
 .gp-card::before,
 .gp-skill-group::before,
 .gp-edu-card::before,

@@ -34,12 +34,12 @@ export function usePortfolioAnimations({
 
       // Hero entrance
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } })
-      tl.from("[data-hero='badge']", { y: 16, opacity: 0, duration: 0.6 })
-        .from("[data-hero='line']", { y: 44, opacity: 0, duration: 0.85, stagger: 0.12 }, "-=0.35")
-        .from("[data-hero='copy']", { y: 22, opacity: 0, duration: 0.7 }, "-=0.45")
-        .from("[data-hero='cta']", { y: 18, opacity: 0, duration: 0.6 }, "-=0.45")
-        .from("[data-hero='meta']", { y: 14, opacity: 0, duration: 0.6 }, "-=0.35")
-        .from("[data-orb]", { scale: 0.82, opacity: 0, duration: 1.2, ease: "power2.out" }, 0)
+      tl.from("[data-hero='badge']", { y: 16, opacity: 0, duration: 0.6, clearProps: "transform,opacity" })
+        .from("[data-hero='line']", { y: 44, opacity: 0, duration: 0.85, stagger: 0.12, clearProps: "transform,opacity" }, "-=0.35")
+        .from("[data-hero='copy']", { y: 22, opacity: 0, duration: 0.7, clearProps: "transform,opacity" }, "-=0.45")
+        .from("[data-hero='cta']", { y: 18, opacity: 0, duration: 0.6, clearProps: "transform,opacity" }, "-=0.45")
+        .from("[data-hero='meta']", { y: 14, opacity: 0, duration: 0.6, clearProps: "transform,opacity" }, "-=0.35")
+        .from("[data-orb]", { scale: 0.82, opacity: 0, duration: 1.2, ease: "power2.out", clearProps: "opacity,scale" }, 0)
 
       // Continuous subtle rotation & float on orb
       gsap.to("[data-orb-ring]", {
@@ -76,27 +76,73 @@ export function usePortfolioAnimations({
         )
       }
 
+      // Helper: reveal element(s) safely on scroll without ever getting stuck at opacity: 0
+      const revealOnScroll = (triggerEl: HTMLElement, targets: HTMLElement | NodeListOf<Element> | HTMLElement[], stagger = 0) => {
+        const list = targets instanceof HTMLElement ? [targets] : Array.from(targets) as HTMLElement[]
+        if (!list.length) return
+
+        const rect = triggerEl.getBoundingClientRect()
+        const alreadyVisible = rect.top <= window.innerHeight * 0.96
+
+        if (alreadyVisible) {
+          gsap.fromTo(
+            list,
+            { y: 18, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.65,
+              stagger,
+              ease: "power2.out",
+              clearProps: "transform,opacity",
+            },
+          )
+          return
+        }
+
+        let played = false
+        list.forEach((el) => el.setAttribute("data-gsap-pending", "true"))
+        gsap.set(list, { y: 24, opacity: 0 })
+
+        const play = () => {
+          if (played) return
+          played = true
+          gsap.to(list, {
+            y: 0,
+            opacity: 1,
+            duration: 0.7,
+            stagger,
+            ease: "power2.out",
+            clearProps: "transform,opacity",
+            onComplete: () => {
+              list.forEach((el) => el.removeAttribute("data-gsap-pending"))
+            },
+          })
+        }
+
+        ScrollTrigger.create({
+          trigger: triggerEl,
+          start: "top 95%",
+          once: true,
+          onEnter: play,
+          onEnterBack: play,
+          onRefresh: (self) => {
+            if (self.progress > 0 || triggerEl.getBoundingClientRect().top <= window.innerHeight * 0.95) {
+              play()
+            }
+          },
+        })
+      }
+
       // Section reveals
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
-        gsap.from(el, {
-          y: 24,
-          opacity: 0,
-          duration: 0.75,
-          ease: "power2.out",
-          scrollTrigger: { trigger: el, start: "top bottom-=24px", once: true },
-        })
+        revealOnScroll(el, el)
       })
 
       // Staggered cards and timeline rows
       gsap.utils.toArray<HTMLElement>("[data-stagger]").forEach((group) => {
-        gsap.from(group.querySelectorAll("[data-card]"), {
-          y: 24,
-          opacity: 0,
-          duration: 0.7,
-          stagger: 0.09,
-          ease: "power2.out",
-          scrollTrigger: { trigger: group, start: "top bottom-=24px", once: true },
-        })
+        const cards = group.querySelectorAll<HTMLElement>("[data-card]")
+        revealOnScroll(group, cards, 0.09)
       })
 
       // Timeline vertical line draw
@@ -105,7 +151,7 @@ export function usePortfolioAnimations({
         transformOrigin: "top center",
         duration: 1.0,
         ease: "power2.out",
-        scrollTrigger: { trigger: "[data-timeline]", start: "top bottom-=24px", once: true },
+        scrollTrigger: { trigger: "[data-timeline]", start: "top 92%", once: true },
       })
 
       // Skill meters + animated percentage counter
@@ -118,7 +164,7 @@ export function usePortfolioAnimations({
             width: `${target}%`,
             duration: 1.1,
             ease: "power3.out",
-            scrollTrigger: { trigger: bar, start: "top bottom-=12px", once: true },
+            scrollTrigger: { trigger: bar, start: "top 95%", once: true },
           },
         )
       })
@@ -129,7 +175,7 @@ export function usePortfolioAnimations({
           val: target,
           duration: 1.1,
           ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top bottom-=12px", once: true },
+          scrollTrigger: { trigger: el, start: "top 95%", once: true },
           onUpdate: () => {
             el.textContent = `${Math.round(counter.val)}%`
           },
@@ -170,9 +216,15 @@ export function usePortfolioAnimations({
     document.fonts?.ready.then(() => {
       if (alive) ScrollTrigger.refresh()
     })
+    const onLoad = () => {
+      if (alive) ScrollTrigger.refresh()
+    }
+    window.addEventListener("load", onLoad)
+
     return () => {
       alive = false
       window.removeEventListener("pointermove", onPointerMove)
+      window.removeEventListener("load", onLoad)
       ctx.revert()
     }
   }, [rootRef, progressRef, orbInnerRef, navItems, onActiveChange])
