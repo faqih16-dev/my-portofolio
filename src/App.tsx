@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { AtmosWeatherApp } from "./components/apps/AtmosWeatherApp"
 import { TaskManagerApp } from "./components/apps/TaskManagerApp"
 import { Footer } from "./components/layout/Footer"
 import { Header } from "./components/layout/Header"
@@ -25,7 +26,7 @@ export default function App() {
   const [dark, setDark] = useState(false)
   const [activeId, setActiveId] = useState("")
   const [activeSkill, setActiveSkill] = useState<string | null>(null)
-  const [openApp, setOpenApp] = useState<"task-manager" | null>(null)
+  const [openApp, setOpenApp] = useState<"task-manager" | "atmos-weather" | null>(null)
 
   usePortfolioAnimations({
     rootRef,
@@ -63,6 +64,9 @@ export default function App() {
 
       {openApp === "task-manager" && (
         <TaskManagerApp onClose={() => setOpenApp(null)} />
+      )}
+      {openApp === "atmos-weather" && (
+        <AtmosWeatherApp onClose={() => setOpenApp(null)} />
       )}
     </div>
   )

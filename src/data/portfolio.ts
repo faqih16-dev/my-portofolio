@@ -7,7 +7,7 @@ export type Project = {
   year: string
   href?: string
   repo?: string
-  appId?: "task-manager"
+  appId?: "task-manager" | "atmos-weather"
 }
 
 export type SkillItem = { name: string; level: number }
@@ -46,7 +46,7 @@ export const profile = {
     "Selain ngoding, saya juga senang mengeksplorasi layout editorial, micro-interaction, dan praktik terbaik aksesibilitas agar setiap halaman terasa ringan sekaligus berkarakter.",
   ],
   stats: [
-    { value: "6+", label: "Proyek Dummy & Latihan" },
+    { value: "3", label: "Proyek Utama" },
     { value: "2+ thn", label: "Belajar Pengembangan Web" },
     { value: "100%", label: "Fokus UI Bersih & Responsif" },
   ] as StatItem[],
@@ -78,22 +78,11 @@ export const projects: Project[] = [
       "Situs portofolio pribadi untuk menampilkan profil, keahlian, dan karya dengan tampilan editorial minimalis, mode gelap, serta animasi GSAP.",
     tags: ["React", "TypeScript", "Tailwind CSS", "GSAP"],
     year: "2025",
-    href: "https://example.com/portfolio-demo",
-    repo: "https://github.com/faqih-rizki",
+    href: "https://faqih-dev.vercel.app/",
+    repo: "https://github.com/faqih16-dev/my-portofolio",
   },
   {
     number: "02",
-    title: "Landing Page UMKM Kopi",
-    category: "Landing Page",
-    description:
-      "Dummy landing page untuk kedai kopi lokal: hero section interaktif, katalog menu, jam operasional, dan tombol pemesanan WhatsApp.",
-    tags: ["HTML", "CSS", "JavaScript", "Responsive Design"],
-    year: "2024",
-    href: "https://example.com/kopi-demo",
-    repo: "https://github.com/faqih-rizki",
-  },
-  {
-    number: "03",
     title: "Task Manager Web App",
     category: "Productivity",
     description:
@@ -104,37 +93,15 @@ export const projects: Project[] = [
     repo: "https://github.com/faqih16-dev/my-portofolio",
   },
   {
-    number: "04",
-    title: "CuacaKini — Weather Dashboard",
+    number: "03",
+    title: "Atmos — Weather App",
     category: "Web App",
     description:
-      "Dummy dashboard prakiraan cuaca berbasis REST API publik dengan pencarian kota, indikator suhu real-time, dan tampilan responsif.",
-    tags: ["JavaScript", "REST API", "CSS", "Responsive Design"],
-    year: "2024",
-    href: "https://example.com/cuacakini-demo",
-    repo: "https://github.com/faqih-rizki",
-  },
-  {
-    number: "05",
-    title: "Studio Ruang — Company Profile",
-    category: "Landing Page",
-    description:
-      "Dummy website profil studio arsitektur & interior dengan galeri proyek grid, transisi halus GSAP, dan formulir konsultasi.",
-    tags: ["React", "Tailwind CSS", "GSAP"],
+      "Aplikasi cuaca real-time bertema atmosfer dengan pencarian kota global, konversi suhu °C/°F, metrik kelembapan, angin, tekanan udara, dan prakiraan 5 hari.",
+    tags: ["React", "TypeScript", "REST API", "Responsive Design"],
     year: "2025",
-    href: "https://example.com/studioruang-demo",
-    repo: "https://github.com/faqih-rizki",
-  },
-  {
-    number: "06",
-    title: "DevNotes — Markdown Snippet",
-    category: "Tools",
-    description:
-      "Dummy aplikasi catatan kode ringan untuk menyimpan snippet HTML, CSS, dan TypeScript dengan fitur salin cepat dan filter kategori.",
-    tags: ["React", "TypeScript", "Git & GitHub"],
-    year: "2025",
-    href: "https://example.com/devnotes-demo",
-    repo: "https://github.com/faqih-rizki",
+    appId: "atmos-weather",
+    repo: "https://github.com/faqih16-dev/my-portofolio",
   },
 ]
 
@@ -182,7 +149,7 @@ export const timeline: TimelineItem[] = [
     title: "Junior Web Developer (Proyek Mandiri)",
     org: "Freelance & Portofolio",
     period: "2024 — Sekarang",
-    description: "Membangun berbagai proyek web dummy dan eksplorasi antarmuka modern untuk mengasah kemampuan frontend.",
+    description: "Membangun berbagai proyek web interaktif dan eksplorasi antarmuka modern untuk mengasah kemampuan frontend.",
     highlights: [
       "Membangun komponen UI yang reusable dengan React, TypeScript, dan Tailwind CSS",
       "Mengimplementasikan animasi scroll dan transisi halaman menggunakan GSAP",
@@ -220,7 +187,7 @@ export const education: EducationItem[] = [
   },
   {
     title: "Sertifikat JavaScript & React Dasar",
-    institution: "Bootcamp / Kelas Online (Dummy)",
+    institution: "Bootcamp & Kelas Online",
     period: "2024",
     summary: "Menyelesaikan modul pemrograman JavaScript ES6+, manipulasi DOM, komponen React, serta pengelolaan state.",
   },

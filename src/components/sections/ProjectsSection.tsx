@@ -1,9 +1,11 @@
-import { projects } from "../../data/portfolio"
+import { projects, type Project } from "../../data/portfolio"
 import { handleSpotlightMove } from "../../utils/spotlight"
+
+type AppId = NonNullable<Project["appId"]>
 
 interface ProjectsSectionProps {
   activeSkill: string | null
-  onOpenApp: (appId: "task-manager") => void
+  onOpenApp: (appId: AppId) => void
 }
 
 export function ProjectsSection({ activeSkill, onOpenApp }: ProjectsSectionProps) {
