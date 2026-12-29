@@ -77,7 +77,7 @@ export const projects: Project[] = [
     description:
       "Situs portofolio pribadi untuk menampilkan profil, keahlian, dan karya dengan tampilan editorial minimalis, mode gelap, serta animasi GSAP.",
     tags: ["React", "TypeScript", "Tailwind CSS", "GSAP"],
-    year: "2025",
+    year: "2026",
     href: "https://faqih-dev.vercel.app/",
     repo: "https://github.com/faqih16-dev/my-portofolio",
   },
@@ -88,7 +88,7 @@ export const projects: Project[] = [
     description:
       "Aplikasi Task Manager interaktif untuk mengelola daftar tugas harian lengkap dengan prioritas, kategori, pencarian, progres otomatis, dan penyimpanan localStorage.",
     tags: ["React", "TypeScript", "localStorage"],
-    year: "2025",
+    year: "2026",
     appId: "task-manager",
     repo: "https://github.com/faqih16-dev/my-portofolio",
   },
@@ -99,7 +99,7 @@ export const projects: Project[] = [
     description:
       "Aplikasi cuaca real-time bertema atmosfer dengan pencarian kota global, konversi suhu °C/°F, metrik kelembapan, angin, tekanan udara, dan prakiraan 5 hari.",
     tags: ["React", "TypeScript", "REST API", "Responsive Design"],
-    year: "2025",
+    year: "2026",
     appId: "atmos-weather",
     repo: "https://github.com/faqih16-dev/my-portofolio",
   },
