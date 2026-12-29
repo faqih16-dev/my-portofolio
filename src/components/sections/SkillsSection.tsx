@@ -1,5 +1,6 @@
 import { skillGroups } from "../../data/portfolio"
 import { handleSpotlightMove } from "../../utils/spotlight"
+import { TechIcon } from "../ui/TechIcon"
 
 export function SkillsSection() {
   return (
@@ -21,7 +22,10 @@ export function SkillsSection() {
               {group.items.map((item) => (
                 <div key={item.name} className="gp-skill-row">
                   <div className="gp-skill-label">
-                    <span>{item.name}</span>
+                    <span className="gp-skill-name-wrap">
+                      <TechIcon name={item.name} size={17} />
+                      <span>{item.name}</span>
+                    </span>
                     <span className="gp-skill-pct" data-pct={item.level}>{item.level}%</span>
                   </div>
                   <div className="gp-track">

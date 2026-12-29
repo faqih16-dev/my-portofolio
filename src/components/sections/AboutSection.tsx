@@ -1,4 +1,5 @@
 import { keySkills, profile } from "../../data/portfolio"
+import { TechIcon } from "../ui/TechIcon"
 
 interface AboutSectionProps {
   activeSkill: string | null
@@ -41,7 +42,8 @@ export function AboutSection({ activeSkill, onSelectSkill }: AboutSectionProps) 
                   aria-pressed={selected}
                   onClick={() => onSelectSkill(selected ? null : s)}
                 >
-                  {s}
+                  <TechIcon name={s} size={14} />
+                  <span>{s}</span>
                 </button>
               )
             })}
