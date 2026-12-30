@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { profile } from "../../data/portfolio"
 import { handleSpotlightMove } from "../../utils/spotlight"
+import { SocialIcon } from "../ui/SocialIcon"
 
 export function ContactSection() {
   const [copied, setCopied] = useState(false)
@@ -41,7 +42,9 @@ export function ContactSection() {
                 target={external ? "_blank" : undefined}
                 rel={external ? "noreferrer" : undefined}
               >
-                {s.label} <span>↗</span>
+                <SocialIcon label={s.label} size={15} />
+                <span>{s.label}</span>
+                <span aria-hidden="true">↗</span>
               </a>
             )
           })}
