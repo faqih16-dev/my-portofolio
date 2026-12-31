@@ -20,7 +20,7 @@ export function SkillsSection() {
             </div>
             <div className="gp-skill-list">
               {group.items.map((item) => (
-                <div key={item.name} className="gp-skill-row">
+                <div key={item.name} className="gp-skill-row" data-skill-row>
                   <div className="gp-skill-label">
                     <span className="gp-skill-name-wrap">
                       <TechIcon name={item.name} size={17} />
@@ -28,8 +28,15 @@ export function SkillsSection() {
                     </span>
                     <span className="gp-skill-pct" data-pct={item.level}>{item.level}%</span>
                   </div>
-                  <div className="gp-track">
-                    <div className="gp-bar" data-bar={item.level} />
+                  <div
+                    className="gp-track"
+                    role="progressbar"
+                    aria-valuenow={item.level}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-label={`${item.name} ${item.level}%`}
+                  >
+                    <div className="gp-bar" data-bar={item.level} style={{ width: `${item.level}%` }} />
                   </div>
                 </div>
               ))}

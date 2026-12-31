@@ -154,30 +154,55 @@ export function usePortfolioAnimations({
         scrollTrigger: { trigger: "[data-timeline]", start: "top 92%", once: true },
       })
 
-      // Skill meters + animated percentage counter
-      gsap.utils.toArray<HTMLElement>("[data-bar]").forEach((bar) => {
-        const target = Number(bar.dataset.bar) || 0
-        gsap.fromTo(
-          bar,
-          { width: "0%" },
-          {
-            width: `${target}%`,
-            duration: 1.1,
+      // Skill meters + animated percentage counter (synced per row)
+      gsap.utils.toArray<HTMLElement>("[data-skill-row]").forEach((row) => {
+        const bar = row.querySelector<HTMLElement>("[data-bar]")
+        const pctEl = row.querySelector<HTMLElement>("[data-pct]")
+        if (!bar || !pctEl) return
+
+        const target = Math.max(0, Math.min(100, Number(bar.dataset.bar) || 0))
+        bar.style.width = `${target}%`
+
+        const playRow = () => {
+          const counter = { val: 0 }
+          gsap.fromTo(
+            bar,
+            { scaleX: 0 },
+            { scaleX: 1, duration: 1.0, ease: "power3.out", clearProps: "transform" },
+          )
+          gsap.to(counter, {
+            val: target,
+            duration: 1.0,
             ease: "power3.out",
-            scrollTrigger: { trigger: bar, start: "top 95%", once: true },
-          },
-        )
-      })
-      gsap.utils.toArray<HTMLElement>("[data-pct]").forEach((el) => {
-        const target = Number(el.dataset.pct) || 0
-        const counter = { val: 0 }
-        gsap.to(counter, {
-          val: target,
-          duration: 1.1,
-          ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 95%", once: true },
-          onUpdate: () => {
-            el.textContent = `${Math.round(counter.val)}%`
+            onUpdate: () => {
+              pctEl.textContent = `${Math.round(counter.val)}%`
+            },
+          })
+        }
+
+        if (row.getBoundingClientRect().top <= window.innerHeight * 0.96) {
+          playRow()
+          return
+        }
+
+        let played = false
+        gsap.set(bar, { scaleX: 0 })
+        const run = () => {
+          if (played) return
+          played = true
+          playRow()
+        }
+
+        ScrollTrigger.create({
+          trigger: row,
+          start: "top 95%",
+          once: true,
+          onEnter: run,
+          onEnterBack: run,
+          onRefresh: (self) => {
+            if (self.progress > 0 || row.getBoundingClientRect().top <= window.innerHeight * 0.95) {
+              run()
+            }
           },
         })
       })
